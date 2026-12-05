@@ -1,0 +1,419 @@
+###### Class android.support.constraint.solver.widgets.ConstraintHorizontalLayout (android.support.constraint.solver.widgets.ConstraintHorizontalLayout)
+.class public Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout;
+.super Landroid/support/constraint/solver/widgets/ConstraintWidgetContainer;
+.source "ConstraintHorizontalLayout.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+    }
+.end annotation
+
+
+# instance fields
+.field private mAlignment:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 2
+
+    .line 35
+    invoke-direct {p0}, Landroid/support/constraint/solver/widgets/ConstraintWidgetContainer;-><init>()V
+
+    .line 30
+    sget-object v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->MIDDLE:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    iput-object v0, p0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout;->mAlignment:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    return-void
+.end method
+
+.method public constructor <init>(II)V
+    .registers 3
+
+    .line 54
+    invoke-direct {p0, p1, p2}, Landroid/support/constraint/solver/widgets/ConstraintWidgetContainer;-><init>(II)V
+
+    .line 30
+    sget-object p1, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->MIDDLE:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    iput-object p1, p0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout;->mAlignment:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    return-void
+.end method
+
+.method public constructor <init>(IIII)V
+    .registers 5
+
+    .line 45
+    invoke-direct {p0, p1, p2, p3, p4}, Landroid/support/constraint/solver/widgets/ConstraintWidgetContainer;-><init>(IIII)V
+
+    .line 30
+    sget-object p1, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->MIDDLE:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    iput-object p1, p0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout;->mAlignment:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public addToSolver(Landroid/support/constraint/solver/LinearSystem;)V
+    .registers 11
+
+    .line 63
+    iget-object v0, p0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout;->mChildren:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    if-eqz v0, :cond_69
+
+    const/4 v0, 0x0
+
+    .line 65
+    iget-object v1, p0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout;->mChildren:Ljava/util/ArrayList;
+
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+
+    move-result v1
+
+    move-object v4, p0
+
+    :goto_10
+    if-ge v0, v1, :cond_52
+
+    .line 66
+    iget-object v2, p0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout;->mChildren:Ljava/util/ArrayList;
+
+    invoke-virtual {v2, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    move-object v8, v2
+
+    check-cast v8, Landroid/support/constraint/solver/widgets/ConstraintWidget;
+
+    if-eq v4, p0, :cond_2c
+
+    .line 68
+    sget-object v2, Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;->LEFT:Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;
+
+    sget-object v3, Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;->RIGHT:Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;
+
+    invoke-virtual {v8, v2, v4, v3}, Landroid/support/constraint/solver/widgets/ConstraintWidget;->connect(Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;Landroid/support/constraint/solver/widgets/ConstraintWidget;Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;)V
+
+    .line 69
+    sget-object v2, Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;->RIGHT:Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;
+
+    sget-object v3, Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;->LEFT:Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;
+
+    invoke-virtual {v4, v2, v8, v3}, Landroid/support/constraint/solver/widgets/ConstraintWidget;->connect(Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;Landroid/support/constraint/solver/widgets/ConstraintWidget;Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;)V
+
+    goto :goto_40
+
+    .line 71
+    :cond_2c
+    sget-object v2, Landroid/support/constraint/solver/widgets/ConstraintAnchor$Strength;->STRONG:Landroid/support/constraint/solver/widgets/ConstraintAnchor$Strength;
+
+    .line 72
+    iget-object v3, p0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout;->mAlignment:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    sget-object v5, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->END:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    if-ne v3, v5, :cond_36
+
+    .line 73
+    sget-object v2, Landroid/support/constraint/solver/widgets/ConstraintAnchor$Strength;->WEAK:Landroid/support/constraint/solver/widgets/ConstraintAnchor$Strength;
+
+    :cond_36
+    move-object v7, v2
+
+    .line 75
+    sget-object v3, Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;->LEFT:Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;
+
+    sget-object v5, Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;->LEFT:Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;
+
+    const/4 v6, 0x0
+
+    move-object v2, v8
+
+    invoke-virtual/range {v2 .. v7}, Landroid/support/constraint/solver/widgets/ConstraintWidget;->connect(Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;Landroid/support/constraint/solver/widgets/ConstraintWidget;Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;ILandroid/support/constraint/solver/widgets/ConstraintAnchor$Strength;)V
+
+    .line 78
+    :goto_40
+    sget-object v2, Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;->TOP:Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;
+
+    sget-object v3, Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;->TOP:Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;
+
+    invoke-virtual {v8, v2, p0, v3}, Landroid/support/constraint/solver/widgets/ConstraintWidget;->connect(Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;Landroid/support/constraint/solver/widgets/ConstraintWidget;Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;)V
+
+    .line 79
+    sget-object v2, Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;->BOTTOM:Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;
+
+    sget-object v3, Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;->BOTTOM:Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;
+
+    invoke-virtual {v8, v2, p0, v3}, Landroid/support/constraint/solver/widgets/ConstraintWidget;->connect(Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;Landroid/support/constraint/solver/widgets/ConstraintWidget;Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;)V
+
+    add-int/lit8 v0, v0, 0x1
+
+    move-object v4, v8
+
+    goto :goto_10
+
+    :cond_52
+    if-eq v4, p0, :cond_69
+
+    .line 83
+    sget-object v0, Landroid/support/constraint/solver/widgets/ConstraintAnchor$Strength;->STRONG:Landroid/support/constraint/solver/widgets/ConstraintAnchor$Strength;
+
+    .line 84
+    iget-object v1, p0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout;->mAlignment:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    sget-object v2, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->BEGIN:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    if-ne v1, v2, :cond_5e
+
+    .line 85
+    sget-object v0, Landroid/support/constraint/solver/widgets/ConstraintAnchor$Strength;->WEAK:Landroid/support/constraint/solver/widgets/ConstraintAnchor$Strength;
+
+    :cond_5e
+    move-object v7, v0
+
+    .line 87
+    sget-object v3, Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;->RIGHT:Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;
+
+    sget-object v5, Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;->RIGHT:Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;
+
+    const/4 v6, 0x0
+
+    move-object v2, v4
+
+    move-object v4, p0
+
+    invoke-virtual/range {v2 .. v7}, Landroid/support/constraint/solver/widgets/ConstraintWidget;->connect(Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;Landroid/support/constraint/solver/widgets/ConstraintWidget;Landroid/support/constraint/solver/widgets/ConstraintAnchor$Type;ILandroid/support/constraint/solver/widgets/ConstraintAnchor$Strength;)V
+
+    .line 91
+    :cond_69
+    invoke-super {p0, p1}, Landroid/support/constraint/solver/widgets/ConstraintWidgetContainer;->addToSolver(Landroid/support/constraint/solver/LinearSystem;)V
+
+    return-void
+.end method
+
+###### Class android.support.constraint.solver.widgets.ConstraintHorizontalLayout.ContentAlignment (android.support.constraint.solver.widgets.ConstraintHorizontalLayout$ContentAlignment)
+.class public final enum Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+.super Ljava/lang/Enum;
+.source "ConstraintHorizontalLayout.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x4019
+    name = "ContentAlignment"
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Enum<",
+        "Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;",
+        ">;"
+    }
+.end annotation
+
+
+# static fields
+.field private static final synthetic $VALUES:[Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+.field public static final enum BEGIN:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+.field public static final enum BOTTOM:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+.field public static final enum END:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+.field public static final enum LEFT:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+.field public static final enum MIDDLE:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+.field public static final enum RIGHT:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+.field public static final enum TOP:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+.field public static final enum VERTICAL_MIDDLE:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 11
+
+    .line 27
+    new-instance v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    const/4 v1, 0x0
+
+    const-string v2, "BEGIN"
+
+    invoke-direct {v0, v2, v1}, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->BEGIN:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    new-instance v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    const/4 v2, 0x1
+
+    const-string v3, "MIDDLE"
+
+    invoke-direct {v0, v3, v2}, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->MIDDLE:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    new-instance v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    const/4 v3, 0x2
+
+    const-string v4, "END"
+
+    invoke-direct {v0, v4, v3}, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->END:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    new-instance v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    const/4 v4, 0x3
+
+    const-string v5, "TOP"
+
+    invoke-direct {v0, v5, v4}, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->TOP:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    new-instance v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    const/4 v5, 0x4
+
+    const-string v6, "VERTICAL_MIDDLE"
+
+    invoke-direct {v0, v6, v5}, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->VERTICAL_MIDDLE:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    new-instance v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    const/4 v6, 0x5
+
+    const-string v7, "BOTTOM"
+
+    invoke-direct {v0, v7, v6}, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->BOTTOM:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    new-instance v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    const/4 v7, 0x6
+
+    const-string v8, "LEFT"
+
+    invoke-direct {v0, v8, v7}, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->LEFT:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    new-instance v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    const/4 v8, 0x7
+
+    const-string v9, "RIGHT"
+
+    invoke-direct {v0, v9, v8}, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->RIGHT:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    const/16 v9, 0x8
+
+    new-array v9, v9, [Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    .line 26
+    sget-object v10, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->BEGIN:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    aput-object v10, v9, v1
+
+    sget-object v1, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->MIDDLE:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    aput-object v1, v9, v2
+
+    sget-object v1, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->END:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    aput-object v1, v9, v3
+
+    sget-object v1, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->TOP:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    aput-object v1, v9, v4
+
+    sget-object v1, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->VERTICAL_MIDDLE:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    aput-object v1, v9, v5
+
+    sget-object v1, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->BOTTOM:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    aput-object v1, v9, v6
+
+    sget-object v1, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->LEFT:Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    aput-object v1, v9, v7
+
+    aput-object v0, v9, v8
+
+    sput-object v9, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->$VALUES:[Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    return-void
+.end method
+
+.method private constructor <init>(Ljava/lang/String;I)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    .line 26
+    invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+
+    return-void
+.end method
+
+.method public static valueOf(Ljava/lang/String;)Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+    .registers 2
+
+    .line 26
+    const-class v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    return-object p0
+.end method
+
+.method public static values()[Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+    .registers 1
+
+    .line 26
+    sget-object v0, Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->$VALUES:[Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    invoke-virtual {v0}, [Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;->clone()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, [Landroid/support/constraint/solver/widgets/ConstraintHorizontalLayout$ContentAlignment;
+
+    return-object v0
+.end method
